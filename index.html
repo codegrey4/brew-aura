@@ -789,7 +789,7 @@ if(window.L){
   L.polyline([[25.080,55.150],[25.115,55.175],[25.142,55.198],[25.170,55.225],[25.192,55.262],[25.215,55.290],[25.255,55.325]],rd).addTo(m);
   const tip=(c,t,cls)=>L.tooltip({permanent:true,direction:'center',className:'maplbl '+(cls||'')}).setLatLng(c).setContent(t).addTo(m);
   tip([25.185,55.130],'Arabian Gulf','sea');tip([25.100,55.108],'Palm Jumeirah');tip([25.230,55.325],'Dubai Creek');tip([25.168,55.300],'Sheikh Zayed Rd');
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:19,subdomains:'abcd',attribution:'© OpenStreetMap contributors © CARTO'}).addTo(m);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(m);
   const icon=L.divIcon({className:'',html:'<div class="pinm"></div>',iconSize:[34,34],iconAnchor:[17,34],popupAnchor:[0,-34]});
   window._mk=locs.map((l,i)=>L.marker(l.c,{icon}).addTo(m).bindPopup('<b>'+l.n+'</b><br>'+l.d).on('click',()=>select(i,false)));
   m.fitBounds(L.latLngBounds(locs.map(l=>l.c)),{padding:[60,60]});
@@ -840,5 +840,7 @@ $('#yr').textContent=new Date().getFullYear();
 </script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script>window.si=window.si||function(){(window.siq=window.siq||[]).push(arguments)}</script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
 </body>
 </html>
